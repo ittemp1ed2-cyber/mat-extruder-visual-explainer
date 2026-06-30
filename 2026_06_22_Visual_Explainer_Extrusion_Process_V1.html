@@ -3,1094 +3,629 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mat Extruder Department — Process Flow | Rumbu Industries Group</title>
+<title>Extrusion Process Flow | Mat Extruder Department</title>
 <style>
-  /* ── Reset & Base ─────────────────────────────────────────────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --purple:      #4B0082;
-    --violet:      #7B2FBE;
-    --lavender:    #EDE7F6;
-    --lilac:       #F5F0FF;
-    --white:       #FFFFFF;
-    --ink:         #1A1A2E;
-    --muted:       #6B6B8A;
-    --black-pipe:  #2D2D2D;
-    --colour-pipe: #7B2FBE;
-    --waste-col:   #C62828;
-    --waste-bg:    #FDECEA;
-    --op-col:      #E65100;
-    --op-bg:       #FFF3E0;
-    --green:       #1B5E20;
-    --green-bg:    #E8F5E9;
-    --stage-w:     160px;
-    --gap:         48px;
+    --purple: #4B0082;
+    --accent: #7B2FBE;
+    --lav:    #EDE7F6;
+    --light:  #F5F0FC;
+    --grid:   #D1C4E9;
+    --white:  #ffffff;
+    --text:   #1a1a2e;
+    --muted:  #6b6b8a;
+    --gold:   #F9A825;
+    --green:  #2E7D32;
+    --gl:     #E8F5E9;
+    --red:    #C62828;
+    --rl:     #FFEBEE;
+    --orange: #E65100;
+    --ol:     #FFF3E0;
   }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: var(--lilac);
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0ecf8;
+    color: var(--text);
   }
 
-  /* ── Header ──────────────────────────────────────────────────────── */
+  /* ── HEADER ── */
   .page-header {
     background: var(--purple);
+    padding: 2rem 2.5rem 1.5rem;
     color: var(--white);
-    padding: 20px 32px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 8px;
   }
-  .page-header h1 {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1.3;
+  .ph-org {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0.65; margin-bottom: 0.6rem;
   }
-  .page-header .meta {
-    font-size: 11px;
-    opacity: 0.75;
-    text-align: right;
-    line-height: 1.6;
+  .ph-title { font-size: 26px; font-weight: bold; line-height: 1.2; }
+  .ph-sub   { font-size: 14px; opacity: 0.8; margin-top: 4px; }
+  .ph-meta  {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    margin-top: 1.2rem; font-size: 12px; opacity: 0.7;
   }
+  .gold-bar { height: 5px; background: linear-gradient(90deg, var(--gold), var(--accent)); }
 
-  /* ── Sub-header bar ──────────────────────────────────────────────── */
-  .sub-header {
-    background: var(--violet);
-    color: var(--white);
-    padding: 10px 32px;
-    font-size: 12px;
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    align-items: center;
+  /* ── SUMMARY STRIP ── */
+  .summary-strip {
+    background: var(--white);
+    border-bottom: 1px solid var(--grid);
+    padding: 1rem 2.5rem;
+    display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;
   }
-  .sub-header span { opacity: 0.9; }
-  .sub-header strong { font-weight: 700; }
+  .ss-item { text-align: center; }
+  .ss-val  { font-size: 22px; font-weight: bold; color: var(--purple); line-height: 1; }
+  .ss-lbl  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .ss-div  { width: 1px; background: var(--grid); align-self: stretch; }
 
-  /* ── Legend ──────────────────────────────────────────────────────── */
+  /* ── LEGEND ── */
   .legend {
-    background: var(--white);
-    border-bottom: 2px solid var(--lavender);
-    padding: 10px 32px;
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    align-items: center;
-    font-size: 11px;
+    padding: 0.8rem 2.5rem;
+    background: var(--lav);
+    display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center;
+    border-bottom: 1px solid var(--grid);
+    font-size: 12px;
   }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 500;
-  }
-  .legend-dot {
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
+  .leg-title { font-weight: bold; color: var(--purple); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .leg-item  { display: flex; align-items: center; gap: 5px; }
+  .leg-dot   { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
 
-  /* ── Main canvas ─────────────────────────────────────────────────── */
-  .canvas {
-    padding: 32px 32px 48px;
-    overflow-x: auto;
-  }
+  /* ── FLOW CONTAINER ── */
+  .flow { padding: 2rem 2.5rem; max-width: 900px; margin: 0 auto; }
 
-  /* ── Flow container ──────────────────────────────────────────────── */
-  .flow {
-    display: flex;
-    align-items: flex-start;
-    gap: 0;
-    min-width: 1100px;
-    position: relative;
-  }
-
-  /* ── Stage card ──────────────────────────────────────────────────── */
+  /* ── STAGE CARD ── */
   .stage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    flex-shrink: 0;
-  }
-
-  .stage-card {
-    width: var(--stage-w);
     background: var(--white);
-    border: 2px solid var(--violet);
-    border-radius: 10px;
-    cursor: pointer;
-    transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s;
+    border-radius: 12px;
+    border: 1.5px solid var(--grid);
     overflow: hidden;
-    position: relative;
-    user-select: none;
-  }
-  .stage-card:hover {
-    box-shadow: 0 6px 24px rgba(75,0,130,0.18);
-    transform: translateY(-3px);
-    border-color: var(--purple);
-  }
-  .stage-card.active {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(75,0,130,0.25), 0 6px 24px rgba(75,0,130,0.2);
-  }
-
-  .stage-header {
-    background: var(--purple);
-    color: var(--white);
-    padding: 8px 10px 6px;
-    text-align: center;
-  }
-  .stage-num {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    opacity: 0.8;
-    text-transform: uppercase;
-  }
-  .stage-title {
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-top: 2px;
-  }
-
-  .stage-icon {
-    font-size: 28px;
-    text-align: center;
-    padding: 12px 8px 6px;
-    line-height: 1;
-  }
-
-  .stage-summary {
-    font-size: 10px;
-    color: var(--muted);
-    text-align: center;
-    padding: 0 10px 12px;
-    line-height: 1.4;
-  }
-
-  /* Operational problem badge */
-  .op-badge {
-    background: var(--op-bg);
-    color: var(--op-col);
-    font-size: 9px;
-    font-weight: 700;
-    text-align: center;
-    padding: 4px 8px;
-    border-top: 1px solid #FFCCBC;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
+    margin-bottom: 0;
+    box-shadow: 0 2px 12px rgba(75,0,130,0.08);
     cursor: pointer;
+    transition: box-shadow 0.2s, border-color 0.2s;
   }
-  .op-badge:hover { background: #FFE0B2; }
+  .stage:hover { box-shadow: 0 4px 20px rgba(75,0,130,0.16); border-color: var(--accent); }
+  .stage.open  { border-color: var(--accent); box-shadow: 0 4px 20px rgba(75,0,130,0.18); }
 
-  /* ── Arrow connector ─────────────────────────────────────────────── */
-  .arrow-wrap {
-    display: flex;
-    align-items: center;
-    padding-top: 52px;
-    flex-shrink: 0;
-    width: var(--gap);
-    justify-content: center;
-    position: relative;
+  /* stage header row */
+  .stage-head {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.4rem;
+    background: var(--light);
+    border-bottom: 2px solid transparent;
+    transition: background 0.2s;
   }
-  .arrow-line {
-    width: 100%;
-    height: 2px;
-    background: var(--violet);
-    position: relative;
-  }
-  .arrow-line::after {
-    content: '';
-    position: absolute;
-    right: -1px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: 6px solid transparent;
-    border-left: 8px solid var(--violet);
-  }
+  .stage.open .stage-head { background: var(--lav); border-bottom-color: var(--accent); }
 
-  /* ── Waste branches ──────────────────────────────────────────────── */
-  .waste-branch {
-    margin-top: 12px;
-    width: var(--stage-w);
-  }
-  .waste-item {
-    background: var(--waste-bg);
-    border: 1.5px solid #EF9A9A;
-    border-radius: 7px;
-    padding: 7px 10px;
-    margin-bottom: 6px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--waste-col);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .waste-item:hover { background: #FFCDD2; }
-  .waste-arrow {
-    text-align: center;
-    font-size: 16px;
-    color: var(--waste-col);
-    margin-bottom: 2px;
-    margin-top: -2px;
-  }
-
-  /* ── Materials input column ──────────────────────────────────────── */
-  .materials-col {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin-top: 130px;
-    width: 150px;
-    flex-shrink: 0;
-  }
-  .mat-item {
-    background: var(--green-bg);
-    border: 1.5px solid #A5D6A7;
-    border-radius: 7px;
-    padding: 6px 10px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--green);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .mat-item:hover { background: #C8E6C9; }
-
-  /* Materials to Stage 1 arrow */
-  .mat-arrow-wrap {
-    display: flex;
-    align-items: center;
-    padding-top: 52px;
-    width: 32px;
-    flex-shrink: 0;
-    justify-content: center;
-  }
-  .mat-arrow-line {
-    width: 100%;
-    height: 2px;
-    background: var(--green);
-    position: relative;
-  }
-  .mat-arrow-line::after {
-    content: '';
-    position: absolute;
-    right: -1px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: 5px solid transparent;
-    border-left: 7px solid var(--green);
-  }
-
-  /* ── Detail panel ────────────────────────────────────────────────── */
-  .detail-panel {
-    position: fixed;
-    right: 0; top: 0; bottom: 0;
-    width: 340px;
-    background: var(--white);
-    border-left: 3px solid var(--purple);
-    box-shadow: -4px 0 24px rgba(75,0,130,0.15);
-    overflow-y: auto;
-    transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
-  }
-  .detail-panel.open { transform: translateX(0); }
-
-  .panel-header {
-    background: var(--purple);
-    color: var(--white);
-    padding: 18px 18px 14px;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-  }
-  .panel-header h2 { font-size: 14px; font-weight: 700; line-height: 1.3; }
-  .panel-header .panel-sub { font-size: 11px; opacity: 0.75; margin-top: 3px; }
-  .close-btn {
-    position: absolute;
-    top: 14px; right: 14px;
-    background: rgba(255,255,255,0.2);
-    border: none;
-    color: white;
-    width: 26px; height: 26px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 14px;
+  .sn {
+    min-width: 38px; height: 38px; border-radius: 50%;
+    background: var(--accent); color: var(--white);
     display: flex; align-items: center; justify-content: center;
-    transition: background 0.15s;
+    font-size: 16px; font-weight: bold; flex-shrink: 0;
   }
-  .close-btn:hover { background: rgba(255,255,255,0.35); }
+  .stage-icon { font-size: 22px; flex-shrink: 0; }
+  .stage-title-block { flex: 1; }
+  .stage-name  { font-size: 15px; font-weight: bold; color: var(--purple); }
+  .stage-brief { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .stage-toggle { font-size: 18px; color: var(--accent); flex-shrink: 0; transition: transform 0.25s; }
+  .stage.open .stage-toggle { transform: rotate(180deg); }
 
-  .panel-body { padding: 18px; flex: 1; }
-
-  .panel-section { margin-bottom: 18px; }
-  .panel-section h3 {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--violet);
-    border-bottom: 1.5px solid var(--lavender);
-    padding-bottom: 5px;
-    margin-bottom: 10px;
+  /* stage body */
+  .stage-body {
+    display: none;
+    padding: 1.2rem 1.4rem;
+    animation: fadeIn 0.2s ease;
   }
-  .panel-section p {
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--ink);
+  .stage.open .stage-body { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  .stage-desc {
+    font-size: 13px; color: var(--text); line-height: 1.7;
+    margin-bottom: 1rem;
   }
 
-  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
   .tag {
-    font-size: 10px;
-    font-weight: 600;
-    padding: 4px 9px;
-    border-radius: 20px;
-    line-height: 1;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: bold; line-height: 1.3;
   }
-  .tag-green  { background: var(--green-bg);  color: var(--green); }
-  .tag-purple { background: var(--lavender);   color: var(--purple); }
-  .tag-red    { background: var(--waste-bg);   color: var(--waste-col); }
-  .tag-amber  { background: var(--op-bg);      color: var(--op-col); }
+  .tag-input  { background: var(--gl);  color: var(--green);  border: 1px solid #a5d6a7; }
+  .tag-waste  { background: var(--rl);  color: var(--red);    border: 1px solid #ef9a9a; }
+  .tag-ir     { background: var(--ol);  color: var(--orange); border: 1px solid #ffcc80; }
+  .tag-data   { background: var(--lav); color: var(--accent);  border: 1px solid var(--grid); }
 
-  .problem-list { display: flex; flex-direction: column; gap: 7px; }
-  .problem-row {
-    background: var(--op-bg);
-    border-left: 3px solid var(--op-col);
+  .tags-section-label {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); font-weight: bold; margin-bottom: 5px; margin-top: 10px;
+  }
+
+  .data-bar {
+    margin-top: 1rem;
+    background: var(--lav); border-left: 4px solid var(--accent);
     border-radius: 0 6px 6px 0;
-    padding: 7px 10px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--op-col);
-  }
-  .problem-row .pr-desc {
-    font-weight: 400;
-    color: var(--ink);
-    font-size: 10px;
-    margin-top: 3px;
-    line-height: 1.4;
+    padding: 0.6rem 1rem;
+    font-size: 12px; color: var(--accent); font-weight: bold;
+    line-height: 1.6;
   }
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  /* ── CONNECTOR ── */
+  .connector {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 6px 0; gap: 0;
   }
-  .stat-box {
-    background: var(--lilac);
-    border-radius: 7px;
-    padding: 10px;
-    text-align: center;
-  }
-  .stat-val {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--purple);
-    line-height: 1;
-  }
-  .stat-lbl {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 3px;
-    line-height: 1.3;
+  .conn-line { width: 3px; height: 20px; background: var(--accent); }
+  .conn-arrow {
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 10px solid var(--accent);
   }
 
-  /* ── Overlay ─────────────────────────────────────────────────────── */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(26,26,46,0.3);
-    z-index: 99;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
+  /* ── DESTINATION BOX ── */
+  .destination {
+    background: linear-gradient(135deg, var(--purple) 0%, var(--accent) 100%);
+    color: var(--white); border-radius: 12px;
+    padding: 1.4rem 1.8rem; text-align: center;
+    box-shadow: 0 4px 18px rgba(75,0,130,0.3);
+    margin-top: 0;
   }
-  .overlay.show { opacity: 1; pointer-events: auto; }
+  .dest-icon  { font-size: 28px; margin-bottom: 6px; }
+  .dest-title { font-size: 17px; font-weight: bold; margin-bottom: 4px; }
+  .dest-sub   { font-size: 13px; opacity: 0.85; margin-bottom: 1rem; }
+  .dest-stats {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 0.8rem;
+  }
+  .dest-stat {
+    background: rgba(255,255,255,0.15); border-radius: 6px;
+    padding: 6px 12px; font-size: 12px;
+  }
+  .dest-stat strong { display: block; font-size: 15px; }
 
-  /* ── Footer ──────────────────────────────────────────────────────── */
+  /* ── FOOTER ── */
   .page-footer {
-    background: var(--purple);
-    color: rgba(255,255,255,0.65);
-    font-size: 10px;
-    padding: 10px 32px;
-    text-align: center;
-  }
-
-  /* ── Instruction bar ─────────────────────────────────────────────── */
-  .hint-bar {
-    background: var(--lavender);
-    color: var(--violet);
+    background: var(--purple); color: var(--white);
+    padding: 1rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 1rem;
     font-size: 11px;
-    font-weight: 600;
-    padding: 8px 32px;
-    text-align: center;
-    letter-spacing: 0.02em;
+    margin-top: 2rem;
+  }
+  .page-footer div { opacity: 0.8; line-height: 1.8; }
+
+  @media (max-width: 600px) {
+    .flow { padding: 1rem; }
+    .summary-strip { padding: 1rem; }
+    .legend { padding: 0.8rem 1rem; }
+    .page-header { padding: 1.5rem 1rem 1rem; }
+    .page-footer { padding: 1rem; flex-direction: column; }
   }
 </style>
 </head>
 <body>
 
-<!-- Header -->
+<!-- HEADER -->
 <div class="page-header">
-  <h1>RUMBU INDUSTRIES GROUP<br>
-    <span style="font-weight:400;opacity:0.85;font-size:13px;">
-      Mat Extruder Department — Extrusion Process Flow
-    </span>
-  </h1>
-  <div class="meta">
-    AI Assistant Programme | Deliverable #20<br>
-    Adamu Nuhu Bari | 22 Jun 2026 | INTERNAL
+  <div class="ph-org">Rumbu Industries Group &nbsp;|&nbsp; AI Assistant Programme &nbsp;|&nbsp; Cohort Training Plan V8 &nbsp;|&nbsp; Phase 1</div>
+  <div class="ph-title">Extrusion Process Flow</div>
+  <div class="ph-sub">PP Intake to Pipe Delivery &nbsp;|&nbsp; Mat Extruder Department, Rumbu Main Mat Factory, Hadejia Road, Kano</div>
+  <div class="ph-meta">
+    <span>Trainee: Adamu Nuhu Bari</span>
+    <span>Cohort Lead: Saleem Sunusi Hamza</span>
+    <span>Date: 30 Jun 2026</span>
+    <span>V1 &nbsp;|&nbsp; INTERNAL</span>
   </div>
 </div>
+<div class="gold-bar"></div>
 
-<!-- Sub-header -->
-<div class="sub-header">
-  <span>📍 <strong>Rumbu Main Mat Factory</strong>, Hadejia Road, Kano</span>
-  <span>⚙️ <strong>74 machines</strong> — 1 operator per machine</span>
-  <span>🕐 <strong>2 shifts</strong> — Morning 07:00–19:00 | Night 19:00–07:00</span>
-  <span>📦 Output measured in <strong>KG per bunch</strong></span>
+<!-- SUMMARY STRIP -->
+<div class="summary-strip">
+  <div class="ss-item"><div class="ss-val">9</div><div class="ss-lbl">Process stages</div></div>
+  <div class="ss-div"></div>
+  <div class="ss-item"><div class="ss-val">76</div><div class="ss-lbl">Machines</div></div>
+  <div class="ss-div"></div>
+  <div class="ss-item"><div class="ss-val">175 kg</div><div class="ss-lbl">Target per machine per shift</div></div>
+  <div class="ss-div"></div>
+  <div class="ss-item"><div class="ss-val">0.265</div><div class="ss-lbl">kg per minute (rate)</div></div>
+  <div class="ss-div"></div>
+  <div class="ss-item"><div class="ss-val">660 min</div><div class="ss-lbl">Productive mins per shift</div></div>
+  <div class="ss-div"></div>
+  <div class="ss-item"><div class="ss-val">127,540 kg</div><div class="ss-lbl">Week 26 output (A+B+C)</div></div>
 </div>
 
-<!-- Legend -->
+<!-- LEGEND -->
 <div class="legend">
-  <span style="font-weight:700;font-size:11px;color:var(--purple);margin-right:4px;">KEY:</span>
-  <div class="legend-item">
-    <div class="legend-dot" style="background:var(--purple)"></div>
-    Process Stage (click to expand)
-  </div>
-  <div class="legend-item">
-    <div class="legend-dot" style="background:var(--green)"></div>
-    Input Materials
-  </div>
-  <div class="legend-item">
-    <div class="legend-dot" style="background:var(--waste-col)"></div>
-    Waste Output
-  </div>
-  <div class="legend-item">
-    <div class="legend-dot" style="background:var(--op-col)"></div>
-    Operational Problem Point
-  </div>
+  <span class="leg-title">Key</span>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div> Material input</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div> Waste output</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--orange)"></div> IR risk code</div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--accent)"></div> Confirmed data figure</div>
+  <span style="font-size:11px; color:var(--muted); margin-left:auto;">Click any stage to expand</span>
 </div>
 
-<!-- Hint -->
-<div class="hint-bar">
-  👆 Click any stage, material, or waste item to see full detail in the panel
-</div>
+<!-- FLOW -->
+<div class="flow">
 
-<!-- Main Canvas -->
-<div class="canvas">
-  <div class="flow">
-
-    <!-- MATERIALS COLUMN -->
-    <div class="materials-col" id="mat-col">
-      <div style="font-size:10px;font-weight:700;color:var(--green);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;">Input Materials</div>
-      <div class="mat-item" onclick="showPanel('mat-pp')">🟢 PP (Polypropylene)</div>
-      <div class="mat-item" onclick="showPanel('mat-rc')">🟢 Recycling Colour</div>
-      <div class="mat-item" onclick="showPanel('mat-rb')">🟢 Recycling Black</div>
-      <div class="mat-item" onclick="showPanel('mat-cc')">🟢 Calcium Colour</div>
-      <div class="mat-item" onclick="showPanel('mat-cb')">🟢 Calcium Black</div>
-      <div class="mat-item" onclick="showPanel('mat-cm')">🟢 Colour Masterbatch</div>
-      <div class="mat-item" onclick="showPanel('mat-bm')">🟢 Black Masterbatch</div>
+  <!-- STAGE 1 -->
+  <div class="stage open" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">1</div>
+      <div class="stage-icon">📦</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Raw Material Receipt</div>
+        <div class="stage-brief">PP, recycled materials, Calcium Carbonate and Masterbatch received from store</div>
+      </div>
+      <div class="stage-toggle">▾</div>
     </div>
-
-    <!-- Arrow: Materials → Stage 1 -->
-    <div class="mat-arrow-wrap">
-      <div class="mat-arrow-line"></div>
-    </div>
-
-    <!-- STAGE 1: Materials Intake -->
-    <div class="stage">
-      <div class="stage-card" id="card-s1" onclick="showPanel('stage-1')">
-        <div class="stage-header">
-          <div class="stage-num">Stage 01</div>
-          <div class="stage-title">Materials Intake</div>
-        </div>
-        <div class="stage-icon">🏭</div>
-        <div class="stage-summary">7 materials received from Raw Materials Store</div>
-        <div class="op-badge" onclick="event.stopPropagation();showPanel('op-quality')">
-          ⚠️ Materials Quality Issue
-        </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        Raw materials are received from the store and logged via internal order records. Each delivery is signed off by the store keeper and a supervisor. Two order formats are used: FCTY/INT for internal transfers (recycled material from within the factory) and FCTY/IN for external intake orders (PP and additives).
+      </div>
+      <div class="tags-section-label">Inputs</div>
+      <div class="tags-row">
+        <span class="tag tag-input">PP — Oriental Energy (China)</span>
+        <span class="tag tag-input">PP — Safripol (Safron)</span>
+        <span class="tag tag-input">Recycled Colour</span>
+        <span class="tag tag-input">Recycled Black</span>
+        <span class="tag tag-input">Calcium Carbonate (Colour and Black)</span>
+        <span class="tag tag-input">Masterbatch — Sarsoli Industrial Co., Lagos</span>
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-06 Material Quality Issue</span>
+        <span class="tag tag-ir">IR-16 Wrong Mixing Ratio</span>
+      </div>
+      <div class="data-bar">
+        Order confirmed (Apr 2026): FCTY/IN/01842 — PP 1,550 kg (62 bags) + Calcium Colour 500 kg (20 bags) &nbsp;|&nbsp; FCTY/INT/03561 — Recycled Colour 3,000 kg (120 bags)
       </div>
     </div>
+  </div>
 
-    <!-- Arrow -->
-    <div class="arrow-wrap"><div class="arrow-line"></div></div>
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
 
-    <!-- STAGE 2: Machine Loading -->
-    <div class="stage">
-      <div class="stage-card" id="card-s2" onclick="showPanel('stage-2')">
-        <div class="stage-header">
-          <div class="stage-num">Stage 02</div>
-          <div class="stage-title">Machine Loading</div>
-        </div>
-        <div class="stage-icon">🔧</div>
-        <div class="stage-summary">Materials loaded onto 74 extrusion machines</div>
-        <div class="op-badge" onclick="event.stopPropagation();showPanel('op-staff')">
-          ⚠️ Staff Shortage (9.5% absent)
-        </div>
+  <!-- STAGE 2 -->
+  <div class="stage" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">2</div>
+      <div class="stage-icon">⚗️</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Material Mixing</div>
+        <div class="stage-brief">Materials blended by mixers per approved ratios for Colour and Black pipe</div>
+      </div>
+      <div class="stage-toggle">▾</div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        Mixed materials are prepared by 3 mixers (1 in EXT1, 2 in EXT2) following fixed ratios. Colour pipe and Black pipe have separate formulas. Masterbatch is added at a fixed rate per batch weight. Wrong mixing ratio is a recorded risk that affects pipe quality downstream.
+      </div>
+      <div class="tags-section-label">Colour Pipe Formula</div>
+      <div class="tags-row">
+        <span class="tag tag-input">PP 50%</span>
+        <span class="tag tag-input">Recycled Colour 35%</span>
+        <span class="tag tag-input">Calcium Carbonate 15%</span>
+        <span class="tag tag-input">Masterbatch 0.3 kg per 25 kg</span>
+      </div>
+      <div class="tags-section-label">Black Pipe Formula</div>
+      <div class="tags-row">
+        <span class="tag tag-input">Recycled Black 85%</span>
+        <span class="tag tag-input">Calcium Carbonate 15%</span>
+        <span class="tag tag-input">Masterbatch 0.3 kg per 25 kg</span>
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-02 Shortage of Staff (Mixer absent)</span>
+        <span class="tag tag-ir">IR-16 Wrong Mixing Ratio</span>
+      </div>
+      <div class="data-bar">
+        3 mixers total &nbsp;|&nbsp; Masterbatch supplier: Sarsoli Industrial Company Limited, Lagos &nbsp;|&nbsp; Grades: SL-1320L (Blue RS) and SL-1391 (Orange Filler)
       </div>
     </div>
+  </div>
 
-    <!-- Arrow -->
-    <div class="arrow-wrap"><div class="arrow-line"></div></div>
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
 
-    <!-- STAGE 3: Extrusion -->
-    <div class="stage">
-      <div class="stage-card" id="card-s3" onclick="showPanel('stage-3')">
-        <div class="stage-header">
-          <div class="stage-num">Stage 03</div>
-          <div class="stage-title">Extrusion Process</div>
-        </div>
-        <div class="stage-icon">⚙️</div>
-        <div class="stage-summary">PP melted, additives introduced, pipe formed</div>
-        <div class="op-badge" onclick="event.stopPropagation();showPanel('op-power')">
-          ⚠️ Power Interruption · Filter Replacement
-        </div>
+  <!-- STAGE 3 -->
+  <div class="stage" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">3</div>
+      <div class="stage-icon">🌡️</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Machine Pre-Heating</div>
+        <div class="stage-brief">Barrel heating zones reach operating temperature before extrusion begins</div>
       </div>
-
-      <!-- Waste branch from Stage 3 -->
-      <div class="waste-branch">
-        <div class="waste-arrow">↓</div>
-        <div class="waste-item" onclick="showPanel('waste-bw')">🔴 Black Waste</div>
-        <div class="waste-item" onclick="showPanel('waste-bl')">🔴 Black Lumps</div>
-        <div class="waste-item" onclick="showPanel('waste-cw')">🔴 Colour Waste</div>
-        <div class="waste-item" onclick="showPanel('waste-cl')">🔴 Colour Lumps</div>
+      <div class="stage-toggle">▾</div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        Before material is loaded, barrel heating zones must reach and stabilise at the correct operating temperatures. This covers the full start-up heating phase. Pre-heating time is recorded as productive loss (IR-11). Operators monitor all 4 zones before loading the hopper.
+      </div>
+      <div class="tags-section-label">Temperature Zones (SOP)</div>
+      <div class="tags-row">
+        <span class="tag tag-data">Zone 1 to 3: 240 to 290°C</span>
+        <span class="tag tag-data">Zone 4: 280°C</span>
+        <span class="tag tag-data">Soft melt: 220 to 250°C</span>
+        <span class="tag tag-data">Hard melt: 290 to 320°C</span>
+      </div>
+      <div class="tags-section-label">Live Reading — 26 Jun 2026</div>
+      <div class="tags-row">
+        <span class="tag tag-data">Z1: 250°C</span>
+        <span class="tag tag-data">Z2: 260°C</span>
+        <span class="tag tag-data">Z3: 271°C</span>
+        <span class="tag tag-data">Z4: 280°C</span>
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-11 Pre-Heating (full start-up phase)</span>
+        <span class="tag tag-ir">IR-10 Electrical Problem</span>
+        <span class="tag tag-ir">IR-01 Power Interruption</span>
+      </div>
+      <div class="data-bar">
+        Starting production loss Week 024: 2,166 kg across all extruders &nbsp;|&nbsp; Generator (Mikano) on standby: 396.0V, 105.1A, 50.36Hz (reading 29 Jun 2026)
       </div>
     </div>
+  </div>
 
-    <!-- Arrow -->
-    <div class="arrow-wrap"><div class="arrow-line"></div></div>
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
 
-    <!-- STAGE 4: Cooling -->
-    <div class="stage">
-      <div class="stage-card" id="card-s4" onclick="showPanel('stage-4')">
-        <div class="stage-header">
-          <div class="stage-num">Stage 04</div>
-          <div class="stage-title">Cooling</div>
-        </div>
-        <div class="stage-icon">💧</div>
-        <div class="stage-summary">Extruded pipe cooled through water system</div>
-        <div class="op-badge" onclick="event.stopPropagation();showPanel('op-water')">
-          ⚠️ Water Supply Shortage · Air Compressor
-        </div>
+  <!-- STAGE 4 -->
+  <div class="stage" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">4</div>
+      <div class="stage-icon">🔩</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Hopper Loading and Screw Feed</div>
+        <div class="stage-brief">Mixed material loaded into hopper; screw conveys material through heated barrel</div>
+      </div>
+      <div class="stage-toggle">▾</div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        Mixed material is loaded into the hopper. The screw then conveys the material through the barrel heating zones, melting it progressively as it moves toward the die head. Each operator is responsible for 6 machines. Screw problems and hopper problems are both recorded IR codes that cause stoppages.
+      </div>
+      <div class="tags-section-label">Staffing</div>
+      <div class="tags-row">
+        <span class="tag tag-data">1 operator per 6 machines</span>
+        <span class="tag tag-data">134 active staff total</span>
+        <span class="tag tag-data">2 absconded staff — EXT1 Shift A</span>
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-08 Screw Problem</span>
+        <span class="tag tag-ir">IR-12 Hopper Problem</span>
+        <span class="tag tag-ir">IR-07 Inverter Problem</span>
+        <span class="tag tag-ir">IR-02 Shortage of Staff</span>
+      </div>
+      <div class="data-bar">
+        Staff shortage loss Week 024: 4,679 kg &nbsp;|&nbsp; Each absent operator removes 6 machines from production
       </div>
     </div>
+  </div>
 
-    <!-- Arrow -->
-    <div class="arrow-wrap"><div class="arrow-line"></div></div>
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
 
-    <!-- STAGE 5: Output Collection -->
-    <div class="stage">
-      <div class="stage-card" id="card-s5" onclick="showPanel('stage-5')">
-        <div class="stage-header">
-          <div class="stage-num">Stage 05</div>
-          <div class="stage-title">Pipe Output</div>
-        </div>
-        <div class="stage-icon">📦</div>
-        <div class="stage-summary">Finished pipe collected in bunches, weighed in KG</div>
-        <div style="padding:6px 10px 10px;">
-          <div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;">
-            <span style="background:#2D2D2D;color:white;font-size:9px;padding:2px 7px;border-radius:10px;">Black</span>
-            <span style="background:#c0392b;color:white;font-size:9px;padding:2px 7px;border-radius:10px;">Red</span>
-            <span style="background:#2980b9;color:white;font-size:9px;padding:2px 7px;border-radius:10px;">Blue</span>
-            <span style="background:#8e44ad;color:white;font-size:9px;padding:2px 7px;border-radius:10px;">Purple</span>
-            <span style="background:#f39c12;color:#333;font-size:9px;padding:2px 7px;border-radius:10px;">Yellow</span>
-            <span style="background:#e91e8c;color:white;font-size:9px;padding:2px 7px;border-radius:10px;">Pink</span>
-            <span style="background:#bdc3c7;color:#333;font-size:9px;padding:2px 7px;border-radius:10px;">White</span>
-            <span style="background:#d500f9;color:white;font-size:9px;padding:2px 7px;border-radius:10px;">Magenta</span>
-          </div>
-        </div>
+  <!-- STAGE 5 -->
+  <div class="stage" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">5</div>
+      <div class="stage-icon">🏭</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Die Head Extrusion</div>
+        <div class="stage-brief">Molten material forced through die head nozzles to form pipe strands</div>
+      </div>
+      <div class="stage-toggle">▾</div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        The molten material is forced through the die head nozzles under pressure, forming continuous pipe strands. The number of nozzles per machine determines output volume. Nozzle temperatures are monitored by line inspectors. Die head element faults are among the most disruptive issues recorded — parts were not available at the factory store when MXJ19 and MXJ24 failed in Week 024.
+      </div>
+      <div class="tags-section-label">Machine Configuration</div>
+      <div class="tags-row">
+        <span class="tag tag-data">4-nozzle: 45 machines (EXT1)</span>
+        <span class="tag tag-data">2-nozzle: 21 machines (EXT1 + EXT3 + EXT4)</span>
+        <span class="tag tag-data">1-nozzle: 2 machines (EXT1)</span>
+        <span class="tag tag-data">4-nozzle: 15 machines (EXT2)</span>
+      </div>
+      <div class="tags-section-label">Nozzle Temperatures (29 Jun 2026 inspection)</div>
+      <div class="tags-row">
+        <span class="tag tag-data">Working: 102 to 182°C</span>
+        <span class="tag tag-data">Closed: 110 to 181°C</span>
+        <span class="tag tag-data">Motor speeds: 39:45 to 60:10</span>
+      </div>
+      <div class="tags-section-label">Waste Outputs</div>
+      <div class="tags-row">
+        <span class="tag tag-waste">Colour Lumps</span>
+        <span class="tag tag-waste">Black Lumps</span>
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-09 Die Head Element Problem</span>
+        <span class="tag tag-ir">IR-14 Nozzle Problem</span>
+      </div>
+      <div class="data-bar">
+        Die head downtime (13 to 19 Jun 2026): 258 total hours, 7 job codes raised, parts not in factory store &nbsp;|&nbsp; Spare parts loss Week 024: 6,868 kg
       </div>
     </div>
+  </div>
 
-    <!-- Arrow -->
-    <div class="arrow-wrap"><div class="arrow-line"></div></div>
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
 
-    <!-- STAGE 6: Delivery -->
-    <div class="stage">
-      <div class="stage-card" id="card-s6" onclick="showPanel('stage-6')">
-        <div class="stage-header">
-          <div class="stage-num">Stage 06</div>
-          <div class="stage-title">Delivery to Mat Weaving</div>
-        </div>
-        <div class="stage-icon">🚚</div>
-        <div class="stage-summary">Finished pipe delivered to Mat Weaving Department</div>
-        <div style="background:var(--green-bg);color:var(--green);font-size:9px;font-weight:700;text-align:center;padding:5px 8px;border-top:1px solid #A5D6A7;">
-          ✅ End of Extruder Process
-        </div>
+  <!-- STAGE 6 -->
+  <div class="stage" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">6</div>
+      <div class="stage-icon">💧</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Cooling</div>
+        <div class="stage-brief">Extruded pipe passes through cooling water tank to set shape and diameter</div>
+      </div>
+      <div class="stage-toggle">▾</div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        Immediately after the die head, pipe strands pass through the cooling water tank. The cooling unit controls final pipe diameter and structural integrity. Continuous water supply is critical at this stage — any interruption directly affects pipe quality and throughput. Water flow blockage was recorded on EXT1 across both shifts in Week 26.
+      </div>
+      <div class="tags-section-label">Inputs</div>
+      <div class="tags-row">
+        <span class="tag tag-input">Continuous cooling water supply</span>
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-03 Shortage of Water Supply</span>
+        <span class="tag tag-ir">IR-13 Cooling Water Tank Problem</span>
+      </div>
+      <div class="data-bar">
+        Water supply loss Week 024: 304 kg &nbsp;|&nbsp; Blockage recorded EXT1 both shifts Week 26 — resolved same week
       </div>
     </div>
+  </div>
 
-  </div><!-- end .flow -->
-</div><!-- end .canvas -->
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
 
-<!-- Footer -->
+  <!-- STAGE 7 -->
+  <div class="stage" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">7</div>
+      <div class="stage-icon">✂️</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Cutting</div>
+        <div class="stage-brief">Cooled pipe cut to required length by the cutter unit</div>
+      </div>
+      <div class="stage-toggle">▾</div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        The cooled pipe strands are cut to the required length by the cutter unit. A cutter fault causes an immediate stoppage on the affected machine. Cut pipes pass directly to the line inspector for quality check. Filter replacement (IR-05) also falls at this stage of the process — the filter sits between the barrel and die head and requires scheduled replacement.
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-15 Cutter Problem</span>
+        <span class="tag tag-ir">IR-05 Filter Replacement</span>
+      </div>
+      <div class="data-bar">
+        Filter replacement loss Week 024: 2,838 kg across all extruders &nbsp;|&nbsp; Total filter downtime: 177 hours 30 minutes
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+
+  <!-- STAGE 8 -->
+  <div class="stage" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">8</div>
+      <div class="stage-icon">🔍</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Quality Inspection</div>
+        <div class="stage-brief">Line inspectors check pipe OD and denier; pipes graded A, B, or C</div>
+      </div>
+      <div class="stage-toggle">▾</div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        10 line inspectors check each cut pipe against the jig (OD 1.8 mm) and the denier range for the relevant pipe number. Pipes are classified as A grade (accepted), B grade (sub-standard, re-processable), or C grade (reject). Inspection is recorded by hand in a dedicated log. The dominant B grade fault is tiny pipes, accounting for the majority of B grade weight in Week 26.
+      </div>
+      <div class="tags-section-label">Inspection Figures</div>
+      <div class="tags-row">
+        <span class="tag tag-data">Jig OD: 1.8 mm</span>
+        <span class="tag tag-data">10 line inspectors</span>
+        <span class="tag tag-data">Inspector: Haruna N. Jogana V991</span>
+        <span class="tag tag-data">24 machines logged — 29 Jun 2026</span>
+      </div>
+      <div class="tags-section-label">Waste Outputs</div>
+      <div class="tags-row">
+        <span class="tag tag-waste">B Grade — tiny pipes (dominant fault)</span>
+        <span class="tag tag-waste">C Grade — reject</span>
+        <span class="tag tag-waste">Colour Waste</span>
+        <span class="tag tag-waste">Black Waste</span>
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-17 Pipe Out of Specification</span>
+      </div>
+      <div class="data-bar">
+        Week 26 B grade total: 3,486 kg — tiny pipes: 2,662 kg (76%) &nbsp;|&nbsp; C grade total: 797 kg &nbsp;|&nbsp; EXT1 waste: 2,813 kg &nbsp;|&nbsp; EXT2 waste: 5,929 kg
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+
+  <!-- STAGE 9 -->
+  <div class="stage" onclick="toggle(this)">
+    <div class="stage-head">
+      <div class="sn">9</div>
+      <div class="stage-icon">📦</div>
+      <div class="stage-title-block">
+        <div class="stage-name">Packing and Shift Handover</div>
+        <div class="stage-brief">Accepted pipes packed by packers; shift handed over verbally at end of each 12-hour shift</div>
+      </div>
+      <div class="stage-toggle">▾</div>
+    </div>
+    <div class="stage-body">
+      <div class="stage-desc">
+        Accepted A grade pipes are packed by packers (1 packer per 2 machines) and staged for collection by Pipe Finishing. Shift handover takes place at this stage — currently conducted verbally with no written record. Each role hands over to its counterpart: operator to operator, shift leader to shift leader, mixer to mixer, line inspector to line inspector. Problems encountered during the shift are communicated once at the point of handover only.
+      </div>
+      <div class="tags-section-label">Staffing</div>
+      <div class="tags-row">
+        <span class="tag tag-data">1 packer per 2 machines</span>
+        <span class="tag tag-data">4 shift leaders (Supervisors)</span>
+        <span class="tag tag-data">Morning shift: 07:00 to 19:00</span>
+        <span class="tag tag-data">Night shift: 19:00 to 07:00</span>
+      </div>
+      <div class="tags-section-label">Risk</div>
+      <div class="tags-row">
+        <span class="tag tag-ir">IR-23 Poor Shift Handover (verbal only)</span>
+        <span class="tag tag-ir">IR-24 Waste Accumulation</span>
+        <span class="tag tag-ir">IR-22 PPE Non-Compliance</span>
+      </div>
+      <div class="data-bar">
+        Shift handover confirmed verbal only — no written form, no structured record (field observation 30 Jun 2026) &nbsp;|&nbsp; Shift leaders: Andrews P. Ali V204 (EXT2 Morning), Auwal H. Sulaiman V658 (EXT1 Morning)
+      </div>
+    </div>
+  </div>
+
+  <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+
+  <!-- DESTINATION -->
+  <div class="destination">
+    <div class="dest-icon">🏗️</div>
+    <div class="dest-title">Pipe Finishing Department</div>
+    <div class="dest-sub">Downstream recipient of all A grade pipe output. Runs own inspection using Wrapper Target Form No. 10702.</div>
+    <div class="dest-stats">
+      <div class="dest-stat"><strong>127,540 kg</strong>Week 26 total received</div>
+      <div class="dest-stat"><strong>37,678 kg</strong>EXT1 output</div>
+      <div class="dest-stat"><strong>33,040 kg</strong>EXT2 output</div>
+      <div class="dest-stat"><strong>36,608 kg</strong>EXT3 output</div>
+      <div class="dest-stat"><strong>20,213 kg</strong>EXT4 output</div>
+    </div>
+  </div>
+
+</div><!-- end flow -->
+
+<!-- FOOTER -->
 <div class="page-footer">
-  INTERNAL | Rumbu Industries Group | AI Assistant Programme | Deliverable #20 |
-  Adamu Nuhu Bari, AI Assistant Trainee, ED2 Office | 22 Jun 2026
-</div>
-
-<!-- Overlay -->
-<div class="overlay" id="overlay" onclick="closePanel()"></div>
-
-<!-- Detail Panel -->
-<div class="detail-panel" id="detail-panel">
-  <div class="panel-header">
-    <h2 id="panel-title">Detail</h2>
-    <div class="panel-sub" id="panel-sub"></div>
-    <button class="close-btn" onclick="closePanel()">✕</button>
+  <div>
+    <div><strong>Source:</strong> Extruder Training Manual — Emmanuel Ezekiel, Unit Head, Mat Extruder Department</div>
+    <div>Field observation: Rumbu Main Mat Factory, 22 to 30 Jun 2026 &nbsp;|&nbsp; Deliverable #20 — Visual Explainer</div>
   </div>
-  <div class="panel-body" id="panel-body"></div>
+  <div style="text-align:right;">
+    <div>Adamu Nuhu Bari &nbsp;|&nbsp; AI Assistant Programme, Phase 1</div>
+    <div>30 Jun 2026 &nbsp;|&nbsp; V1 &nbsp;|&nbsp; INTERNAL</div>
+    <div>Not for circulation outside the AI Assistant Programme</div>
+  </div>
 </div>
 
 <script>
-// ── Panel content definitions ─────────────────────────────────────────────
-var PANELS = {
-
-  'stage-1': {
-    title: 'Stage 01 — Materials Intake',
-    sub: 'Raw Materials Store → Mat Extruder Department',
-    html: `
-      <div class="panel-section">
-        <h3>What Happens</h3>
-        <p>All 7 input materials are received by the Mat Extruder Department from the Raw Materials Store at Rumbu Main Mat Factory. Materials are handled by the Department Manager upon receipt. No intermediate handler role exists between the store and the department.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Materials Received</h3>
-        <div class="tag-list">
-          <span class="tag tag-green">PP (Primary feedstock)</span>
-          <span class="tag tag-green">Recycling Colour</span>
-          <span class="tag tag-green">Recycling Black</span>
-          <span class="tag tag-green">Calcium Colour</span>
-          <span class="tag tag-green">Calcium Black</span>
-          <span class="tag tag-green">Colour Masterbatch</span>
-          <span class="tag tag-green">Black Masterbatch</span>
-        </div>
-      </div>
-      <div class="panel-section">
-        <h3>Supply Chain</h3>
-        <p>External vendors supply materials to the Raw Materials Store. The Mat Extruder Department makes requests to the store, which issues materials against those requests. The 2-stage supply chain is tracked in the Procurement Tracker (Deliverable #6b).</p>
-      </div>
-      <div class="panel-section">
-        <h3>Operational Risk at This Stage</h3>
-        <div class="problem-list">
-          <div class="problem-row">⚠️ Materials Quality Issue (IR-06)
-            <div class="pr-desc">Quality variability in additive compounds and recycled inputs has been linked to increased waste generation downstream. No formal quality check procedure at point of receipt is currently confirmed.</div>
-          </div>
-        </div>
-      </div>`
-  },
-
-  'stage-2': {
-    title: 'Stage 02 — Machine Loading',
-    sub: '74 Extrusion Machines | 1 Operator per Machine',
-    html: `
-      <div class="panel-section">
-        <h3>What Happens</h3>
-        <p>Materials are loaded onto the 74 extrusion machines. Each machine requires a dedicated operator. Black pipe production uses PP + Black Masterbatch + Calcium Black + Recycling Black. Colour pipe production uses PP + Colour Masterbatch + Calcium Colour + Recycling Colour.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Department Statistics</h3>
-        <div class="stats-grid">
-          <div class="stat-box"><div class="stat-val">74</div><div class="stat-lbl">Total Machines</div></div>
-          <div class="stat-box"><div class="stat-val">74</div><div class="stat-lbl">Full Operator Complement</div></div>
-          <div class="stat-box"><div class="stat-val">7</div><div class="stat-lbl">Avg. Absent per Shift</div></div>
-          <div class="stat-box"><div class="stat-val">9.5%</div><div class="stat-lbl">Absenteeism Rate</div></div>
-        </div>
-      </div>
-      <div class="panel-section">
-        <h3>Shifts</h3>
-        <div class="tag-list">
-          <span class="tag tag-purple">Morning: 07:00 – 19:00</span>
-          <span class="tag tag-purple">Night: 19:00 – 07:00</span>
-        </div>
-      </div>
-      <div class="panel-section">
-        <h3>Operational Risk at This Stage</h3>
-        <div class="problem-list">
-          <div class="problem-row">⚠️ Staff Shortage — Absenteeism (IR-02)
-            <div class="pr-desc">On average 7 of 74 operators are absent each shift. This leaves 7 machines idle or undermanned, causing a minimum 9.5% production loss before any equipment issue is considered.</div>
-          </div>
-        </div>
-      </div>`
-  },
-
-  'stage-3': {
-    title: 'Stage 03 — Extrusion Process',
-    sub: 'PP Melting · Additive Introduction · Pipe Formation',
-    html: `
-      <div class="panel-section">
-        <h3>What Happens</h3>
-        <p>PP is fed into the extrusion machine and melted under heat and pressure. Additive compounds (masterbatch, calcium) are introduced at the appropriate point in the cycle to produce the specified pipe colour and specification. The molten mixture is pushed through an extrusion die to form pipe.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Waste Generated at This Stage</h3>
-        <div class="tag-list">
-          <span class="tag tag-red">Black Waste</span>
-          <span class="tag tag-red">Black Lumps</span>
-          <span class="tag tag-red">Colour Waste</span>
-          <span class="tag tag-red">Colour Lumps</span>
-        </div>
-        <p style="margin-top:8px;font-size:11px;color:var(--muted);">Waste arises from machine startup, colour changes, filter blockages, and additive quality variability. Volume and frequency to be verified during Phase 2 observation.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Operational Risks at This Stage</h3>
-        <div class="problem-list">
-          <div class="problem-row">⚠️ Power Interruption (IR-01)
-            <div class="pr-desc">A power cut halts all machines simultaneously. Restart requires operator intervention and a warm-up period, generating additional waste before normal output resumes.</div>
-          </div>
-          <div class="problem-row">⚠️ Filter Replacement (IR-05)
-            <div class="pr-desc">Machine filters require periodic replacement. If reactive rather than scheduled, this causes unplanned downtime. Buffer stock levels to be verified during Phase 2.</div>
-          </div>
-        </div>
-      </div>`
-  },
-
-  'stage-4': {
-    title: 'Stage 04 — Cooling',
-    sub: 'Water Cooling System · Air Compressor Dependency',
-    html: `
-      <div class="panel-section">
-        <h3>What Happens</h3>
-        <p>Extruded pipe is passed through a cooling system using water to solidify the pipe at the correct dimensions and specification. The cooling stage is critical to pipe quality; insufficient cooling produces defective pipe.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Process Dependencies</h3>
-        <div class="tag-list">
-          <span class="tag tag-purple">Water supply (continuous)</span>
-          <span class="tag tag-purple">Air compressor</span>
-        </div>
-      </div>
-      <div class="panel-section">
-        <h3>Operational Risks at This Stage</h3>
-        <div class="problem-list">
-          <div class="problem-row">⚠️ Water Supply Shortage (IR-03)
-            <div class="pr-desc">Interruptions to the water supply cause machines to overheat or stop. No confirmed backup or contingency supply has been identified. Frequency and duration to be verified during Phase 2.</div>
-          </div>
-          <div class="problem-row">⚠️ Air Compressor Problem (IR-04)
-            <div class="pr-desc">Compressor faults affect cooling-dependent process steps. Maintenance regime and spare parts inventory to be verified through interviews with Extruder Mechanics during Phase 2.</div>
-          </div>
-        </div>
-      </div>`
-  },
-
-  'stage-5': {
-    title: 'Stage 05 — Pipe Output Collection',
-    sub: 'Finished Pipe · Bunches · Weighed in KG',
-    html: `
-      <div class="panel-section">
-        <h3>What Happens</h3>
-        <p>Cooled, finished pipe is collected into bunches and weighed in KG. Each bunch represents the output of a machine for a given production run. Output is recorded per shift and feeds the Production Tracker (Deliverable #6a).</p>
-      </div>
-      <div class="panel-section">
-        <h3>Pipe Colours Produced</h3>
-        <div class="tag-list">
-          <span class="tag" style="background:#2D2D2D;color:white;">Black</span>
-          <span class="tag" style="background:#c0392b;color:white;">Red</span>
-          <span class="tag" style="background:#2980b9;color:white;">Blue</span>
-          <span class="tag" style="background:#8e44ad;color:white;">Purple</span>
-          <span class="tag" style="background:#f39c12;color:#333;">Yellow</span>
-          <span class="tag" style="background:#e91e8c;color:white;">Pink</span>
-          <span class="tag" style="background:#bdc3c7;color:#333;">White</span>
-          <span class="tag" style="background:#d500f9;color:white;">Magenta</span>
-        </div>
-      </div>
-      <div class="panel-section">
-        <h3>Output Measurement</h3>
-        <p>Output is measured in KG per bunch. Daily totals are logged by shift (Morning and Night) in the Production Tracker. Weekly rollups are generated automatically by the AppScript.</p>
-      </div>`
-  },
-
-  'stage-6': {
-    title: 'Stage 06 — Delivery to Mat Weaving Department',
-    sub: 'End of Extrusion Process',
-    html: `
-      <div class="panel-section">
-        <h3>What Happens</h3>
-        <p>Finished pipe is delivered from the Mat Extruder Department to the Mat Weaving Department for the next stage of the mat manufacturing process. This marks the end of the Mat Extruder Department's production cycle.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Handover Point</h3>
-        <p>The pipe quantity and colour delivered to Mat Weaving should match the production output recorded in the Production Tracker. Any discrepancy between production records and delivery records is a quality or handling issue to be investigated.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Downstream Process</h3>
-        <p>The Mat Weaving Department receives the pipe and uses it to weave the finished mat products. The quality of the extruded pipe directly affects the quality of the finished mat. Pipe dimension defects, colour inconsistencies, or lump contamination will surface as quality issues in Mat Weaving.</p>
-      </div>`
-  },
-
-  // ── Waste panels ──────────────────────────────────────────────────────────
-  'waste-bw': {
-    title: 'Black Waste',
-    sub: 'Waste Output — Black Material Stream',
-    html: `
-      <div class="panel-section">
-        <h3>Description</h3>
-        <p>Black Waste is scrap material from the black pipe production stream. It arises during machine startup, after power interruptions (warm-up material), and from filter replacement events. It is associated with the Black Masterbatch, Calcium Black, and Recycling Black material inputs.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Investigation Focus (Phase 2)</h3>
-        <p>Volume per shift, point of generation in the cycle, current disposal or recycling practice, and whether the volume changes with materials quality.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Register Reference</h3>
-        <div class="tag-list">
-          <span class="tag tag-red">IR-01 Power Interruption</span>
-          <span class="tag tag-red">IR-05 Filter Replacement</span>
-          <span class="tag tag-red">IR-06 Materials Quality</span>
-        </div>
-      </div>`
-  },
-
-  'waste-bl': {
-    title: 'Black Lumps',
-    sub: 'Waste Output — Black Material Stream',
-    html: `
-      <div class="panel-section">
-        <h3>Description</h3>
-        <p>Black Lumps are solidified or malformed black material that fails to extrude correctly. Lump formation is typically caused by inconsistent material quality, temperature variation, or incomplete melting of the Black Masterbatch or Recycling Black inputs.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Investigation Focus (Phase 2)</h3>
-        <p>Frequency per shift, which machines produce most lumps, correlation with specific material batches, and whether lump rate increases after power interruptions or filter replacements.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Register Reference</h3>
-        <div class="tag-list">
-          <span class="tag tag-red">IR-06 Materials Quality</span>
-          <span class="tag tag-red">IR-01 Power Interruption</span>
-        </div>
-      </div>`
-  },
-
-  'waste-cw': {
-    title: 'Colour Waste',
-    sub: 'Waste Output — Colour Material Stream',
-    html: `
-      <div class="panel-section">
-        <h3>Description</h3>
-        <p>Colour Waste is scrap material from the colour pipe production stream. It arises during colour changeovers (transition material as the machine switches from one colour to another), machine startup, and from filter replacement events.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Investigation Focus (Phase 2)</h3>
-        <p>Volume per colour changeover, frequency of changeovers per shift, current handling practice, and whether changeover waste volume varies by colour combination.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Register Reference</h3>
-        <div class="tag-list">
-          <span class="tag tag-red">IR-05 Filter Replacement</span>
-          <span class="tag tag-red">IR-06 Materials Quality</span>
-        </div>
-      </div>`
-  },
-
-  'waste-cl': {
-    title: 'Colour Lumps',
-    sub: 'Waste Output — Colour Material Stream',
-    html: `
-      <div class="panel-section">
-        <h3>Description</h3>
-        <p>Colour Lumps are solidified or malformed colour material. They are particularly associated with variability in the Colour Masterbatch and Calcium Colour inputs. Department staff have linked an increase in colour lumps to recent batches of additive materials from the Raw Materials Store.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Investigation Focus (Phase 2)</h3>
-        <p>Frequency and volume per shift, correlation with specific material batches from the store, and whether lump rate differs by pipe colour produced.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Register Reference</h3>
-        <div class="tag-list">
-          <span class="tag tag-red">IR-06 Materials Quality</span>
-        </div>
-      </div>`
-  },
-
-  // ── Material panels ───────────────────────────────────────────────────────
-  'mat-pp': {
-    title: 'PP — Polypropylene',
-    sub: 'Primary Feedstock | All Pipe Types',
-    html: `
-      <div class="panel-section">
-        <h3>Role in Process</h3>
-        <p>PP is the primary raw material for all pipe types produced in the Mat Extruder Department. It forms the structural base of every pipe regardless of colour. All 74 machines use PP as their principal input.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Supply</h3>
-        <p>Supplied by external vendors to the Raw Materials Store. Requested from the store by the Mat Extruder Department. Received and handled by the Department Manager.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Category</h3>
-        <span class="tag tag-green">Primary Feedstock</span>
-      </div>`
-  },
-
-  'mat-rc': {
-    title: 'Recycling Colour',
-    sub: 'Recycled Input | Colour Pipe Stream',
-    html: `<div class="panel-section"><h3>Role in Process</h3><p>Recycling Colour is a recycled material input used in the colour pipe production stream. It is introduced alongside the virgin PP to reduce material cost and utilise recovered material.</p></div><div class="panel-section"><h3>Category</h3><span class="tag tag-green">Recycled Input</span></div>`
-  },
-
-  'mat-rb': {
-    title: 'Recycling Black',
-    sub: 'Recycled Input | Black Pipe Stream',
-    html: `<div class="panel-section"><h3>Role in Process</h3><p>Recycling Black is a recycled material input used in the black pipe production stream alongside virgin PP and Black Masterbatch.</p></div><div class="panel-section"><h3>Category</h3><span class="tag tag-green">Recycled Input</span></div>`
-  },
-
-  'mat-cc': {
-    title: 'Calcium Colour',
-    sub: 'Additive Compound | Colour Pipe Stream',
-    html: `<div class="panel-section"><h3>Role in Process</h3><p>Calcium Colour is an additive compound introduced during the extrusion process for colour pipe. It contributes to the pipe's physical properties and colour specification.</p></div><div class="panel-section"><h3>Quality Note</h3><p>Variability in Calcium Colour has been linked to increased Colour Waste and Colour Lumps. Subject to investigation in Phase 2.</p></div><div class="panel-section"><h3>Category</h3><span class="tag tag-green">Additive Compound</span></div>`
-  },
-
-  'mat-cb': {
-    title: 'Calcium Black',
-    sub: 'Additive Compound | Black Pipe Stream',
-    html: `<div class="panel-section"><h3>Role in Process</h3><p>Calcium Black is an additive compound introduced during the extrusion process for black pipe. It contributes to the pipe's physical properties.</p></div><div class="panel-section"><h3>Category</h3><span class="tag tag-green">Additive Compound</span></div>`
-  },
-
-  'mat-cm': {
-    title: 'Colour Masterbatch',
-    sub: 'Additive Compound | Colour Pipe Stream',
-    html: `<div class="panel-section"><h3>Role in Process</h3><p>Colour Masterbatch is the primary colouring agent for colour pipe production. The specific masterbatch used determines the pipe colour (Red, Blue, Purple, Yellow, Pink, White, Magenta, and others).</p></div><div class="panel-section"><h3>Quality Note</h3><p>Batch variability in Colour Masterbatch has been directly linked to Colour Lumps generation. A key focus of the Phase 2 materials quality investigation.</p></div><div class="panel-section"><h3>Category</h3><span class="tag tag-green">Additive Compound</span></div>`
-  },
-
-  'mat-bm': {
-    title: 'Black Masterbatch',
-    sub: 'Additive Compound | Black Pipe Stream',
-    html: `<div class="panel-section"><h3>Role in Process</h3><p>Black Masterbatch is the primary colouring agent for black pipe production. It is introduced into the extrusion process alongside PP, Calcium Black, and Recycling Black.</p></div><div class="panel-section"><h3>Category</h3><span class="tag tag-green">Additive Compound</span></div>`
-  },
-
-  // ── Operational problem panels ────────────────────────────────────────────
-  'op-power': {
-    title: '⚠️ Operational Problem: Power Interruption',
-    sub: 'Issue IR-01 | Severity: High | Owner: Plant Manager',
-    html: `
-      <div class="panel-section">
-        <h3>Impact on Process</h3>
-        <p>A power interruption halts all 74 machines simultaneously. The restart process requires operator intervention and a warm-up period during which additional waste (Black Waste, Colour Waste) is generated before normal pipe output resumes.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Current Status</h3>
-        <p>No formal backup power arrangement is confirmed. Frequency and average duration of interruptions to be verified during Phase 2 field observation.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Recommended Actions</h3>
-        <p>1. Establish a formal log of every interruption event. 2. Assess feasibility of generator or UPS backup. 3. Define a restart procedure to minimise warm-up waste.</p>
-      </div>
-      <div class="panel-section"><h3>Register</h3><span class="tag tag-amber">IR-01 — Open</span></div>`
-  },
-
-  'op-staff': {
-    title: '⚠️ Operational Problem: Staff Shortage',
-    sub: 'Issue IR-02 | Severity: High | Owner: Department Manager',
-    html: `
-      <div class="panel-section">
-        <h3>The Finding</h3>
-        <p>7 of 74 operators are absent on average every shift. This is a 9.5% absenteeism rate that leaves 7 machines idle or undermanned. The pattern is chronic and consistent across the observation period.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Production Impact</h3>
-        <div class="stats-grid">
-          <div class="stat-box"><div class="stat-val">7</div><div class="stat-lbl">Avg. absent per shift</div></div>
-          <div class="stat-box"><div class="stat-val">9.5%</div><div class="stat-lbl">Absenteeism rate</div></div>
-        </div>
-      </div>
-      <div class="panel-section"><h3>Register</h3><span class="tag tag-amber">IR-02 — Open</span></div>`
-  },
-
-  'op-quality': {
-    title: '⚠️ Operational Problem: Materials Quality Issue',
-    sub: 'Issue IR-06 | Severity: Medium | Owner: Store Manager / Dept Manager',
-    html: `
-      <div class="panel-section">
-        <h3>The Finding</h3>
-        <p>Quality variability has been identified in additive compounds and recycled inputs supplied from the Raw Materials Store. Department staff have linked this variability to increased waste generation, particularly Colour Lumps and Black Lumps.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Affected Materials</h3>
-        <div class="tag-list">
-          <span class="tag tag-amber">Colour Masterbatch</span>
-          <span class="tag tag-amber">Black Masterbatch</span>
-          <span class="tag tag-amber">Calcium Colour</span>
-          <span class="tag tag-amber">Calcium Black</span>
-          <span class="tag tag-amber">Recycling Colour</span>
-          <span class="tag tag-amber">Recycling Black</span>
-        </div>
-      </div>
-      <div class="panel-section"><h3>Register</h3><span class="tag tag-amber">IR-06 — Open</span></div>`
-  },
-
-  'op-water': {
-    title: '⚠️ Operational Problems: Water Supply & Air Compressor',
-    sub: 'Issues IR-03 and IR-04 | Severity: High | Stage 04 — Cooling',
-    html: `
-      <div class="panel-section">
-        <h3>Water Supply Shortage (IR-03)</h3>
-        <p>The cooling stage requires a continuous water supply. Interruptions cause machines to overheat or stop. No confirmed backup or contingency supply has been identified. Frequency and duration to be verified during Phase 2.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Air Compressor Problem (IR-04)</h3>
-        <p>The extrusion and cooling process has a dependency on the air compressor. Compressor faults disrupt the affected process steps. The specific dependency, fault frequency, and maintenance regime are to be verified through interviews with Extruder Mechanics.</p>
-      </div>
-      <div class="panel-section">
-        <h3>Register</h3>
-        <div class="tag-list">
-          <span class="tag tag-amber">IR-03 — Open</span>
-          <span class="tag tag-amber">IR-04 — Open</span>
-        </div>
-      </div>`
+  function toggle(el) {
+    el.classList.toggle('open');
   }
-};
-
-// ── Panel functions ───────────────────────────────────────────────────────
-function showPanel(id) {
-  var data = PANELS[id];
-  if (!data) return;
-  document.getElementById('panel-title').textContent = data.title;
-  document.getElementById('panel-sub').textContent   = data.sub;
-  document.getElementById('panel-body').innerHTML    = data.html;
-  document.getElementById('detail-panel').classList.add('open');
-  document.getElementById('overlay').classList.add('show');
-
-  // Highlight active card
-  document.querySelectorAll('.stage-card').forEach(function(c) {
-    c.classList.remove('active');
-  });
-  var cardId = 'card-' + id.replace('stage-','s');
-  var card = document.getElementById(cardId);
-  if (card) card.classList.add('active');
-}
-
-function closePanel() {
-  document.getElementById('detail-panel').classList.remove('open');
-  document.getElementById('overlay').classList.remove('show');
-  document.querySelectorAll('.stage-card').forEach(function(c) {
-    c.classList.remove('active');
-  });
-}
-
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closePanel();
-});
 </script>
+
 </body>
 </html>
